@@ -1,0 +1,13 @@
+.output-modal-box{width:min(760px,94vw)!important;background:#0f1115!important;border:1px solid #2a2f3a;border-radius:14px!important}
+#term-bar{display:flex;align-items:center;gap:10px;padding:10px 18px;font:700 13px Cairo,sans-serif;color:#c9d1d9}
+#term-bar[hidden],#term-line[hidden],#term-eof[hidden]{display:none}
+#term-status{margin-inline-end:auto}
+#term-bar button{border:1px solid #3a4150;background:#1a1e26;color:#e6edf3;border-radius:8px;padding:7px 12px;font:inherit;cursor:pointer}
+#term-bar button:hover{border-color:#e5484d}
+html body #c-output.output-modal-body{direction:ltr;text-align:left;height:min(420px,55vh);max-height:none;overflow:auto;margin:0 14px 14px!important;background:#0a0c10!important;color:#e6edf3!important;font:500 15px/1.7 'Fira Code',Cairo,monospace;white-space:pre-wrap;cursor:text;border-inline-start:3px solid #3fb950}
+html body #c-output[data-state="error"]{color:#ffb4b4!important;border-inline-start-color:#e5484d}
+html body #c-output[data-state="input"]{border-inline-start-color:#e3b341}
+#term-line{display:flex;gap:8px;color:#e3b341}
+#term-in{flex:1;min-width:0;background:none;border:0;border-bottom:1px dashed #e3b341;outline:0;color:#ffd866;font:inherit}
+.vscode-editor-fullscreen{border-radius:14px!important;overflow:hidden}
+.vscode-textarea,.error-highlight-layer,.vscode-gutter{font-family:'Fira Code',monospace!important;font-variant-ligatures:none}

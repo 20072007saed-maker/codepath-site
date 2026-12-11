@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-style="student">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CodePath | مشروع تعلم البرمجة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css.css">
+  <link rel="stylesheet" href="site-guide.css">
+  <link rel="stylesheet" href="pointer-effects.css">
+  <link rel="stylesheet" href="site-features.css">
+  <link rel="stylesheet" href="student-style.css">
+  <link rel="stylesheet" href="learning-path.css">
+  <link rel="stylesheet" href="scene3d.css?v=20261211b">
+  <link rel="stylesheet" href="refine.css?v=20261211b">
+  <link rel="stylesheet" href="terminal.css">
+</head>
+<body>
+<canvas id="bg"></canvas>
+<section id="opening" aria-label="CodePath"><div class="op-inner"><p class="op-credit"><span class="a">تم تصميم الموقع من جهود طلاب هندسة المعلومات والاتصالات</span><span class="e">Built by students of Information and Communication Engineering</span></p><h2 class="op-title"><span class="a">ابدأ تعلّم البرمجة خطوة بخطوة</span><span class="e">Learn to code, one step at a time</span></h2><p class="op-desc"><span class="a">مشروع تعليمي بسيط لتجربة أساسيات البرمجة وكتابة أمثلة صغيرة بلغة C++ وHTML وCSS.</span><span class="e">A simple learning project for trying programming basics and writing small examples in C++, HTML and CSS.</span></p></div><button type="button" class="op-skip" id="op-skip"><span class="a">تخطي</span><span class="e">Skip</span></button><i class="op-bar" aria-hidden="true"></i></section>
+
+<div id="welcome-screen" class="hidden">
+  <div class="welcome-card">
+    <div class="welcome-badge-tag"> تم تصميم الموقع من جهود طلاب هندسة المعلومات والاتصالات</div>
+    <h1 class="welcome-title">ابدأ تعلّم البرمجة خطوة بخطوة</h1>
+    <p class="welcome-desc">مشروع تعليمي بسيط لتجربة أساسيات البرمجة وكتابة أمثلة صغيرة بلغة C++ وHTML وCSS.</p>
+    <button class="welcome-start-btn" onclick="enterAcademy('home')"> ابدأ المسار الآن / Start Path</button>
+  </div>
+</div>
+
+<header class="top-navbar">
+  <div class="header-right">
+    <div class="site-header-tools">
+      <div class="language-picker" aria-label="Language"><button type="button" id="language-ar" aria-label="العربية" title="العربية" onclick="setSiteLanguage('ar')">AR</button><span></span><button type="button" id="language-en" aria-label="English" title="English" onclick="setSiteLanguage('en')">EN</button></div>
+      </div>
+    <div class="compiler-action-bar" id="compiler-action-bar">
+      <button class="btn sm alt" onclick="resetCompiler()">إعادة ضبط </button>
+      <button class="btn sm ok" onclick="runCompiler()">تشغيل الكود </button>
+    </div>
+    <button class="ctrl-btn" id="th-btn" onclick="toggleTheme()" title="تغيير المظهر" aria-label="تغيير المظهر"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
+  </div>
+</header>
+
+<main id="main-container">
+
+  <div class="view on" id="v-home">
+    <div class="card">
+      <h2 style="font-size:30px;font-weight:900;margin-bottom:12px">من وين تحب تبدأ؟</h2>
+      <p style="color:var(--muted);font-size:16px;line-height:1.8;margin-bottom:24px">اختار لغة وابدأ بتجربة الأمثلة بنفسك:</p>
+      <div class="lang-selector-grid">
+        <div class="lang-card" onclick="openLanguageInCompiler('cpp')"><div class="lang-icon lang-icon-cpp"><b class="lang-cpp-mark" aria-hidden="true">C<span>++</span></b></div><h3>C++ Language</h3><p>لغة قوية للتحكم بالعتاد وهياكل البيانات والخوارزميات بكفاءة عالية.</p><button class="btn sm">افتح المترجم الذكي </button></div>
+        <div class="lang-card" onclick="openLanguageInCompiler('html')"><div class="lang-icon lang-icon-html"><svg class="lang-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7 3 12l5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg></div><h3>HTML5</h3><p>لغة الهيكلة الأساسية لبناء صفحات وتطبيقات الويب الحديثة.</p><button class="btn sm">افتح مترجم HTML </button></div>
+        <div class="lang-card" onclick="openLanguageInCompiler('css')"><div class="lang-icon lang-icon-css"><svg class="lang-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H7.5A1.5 1.5 0 0 0 6 5.5V10a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4.5A1.5 1.5 0 0 0 7.5 20H9M15 4h1.5A1.5 1.5 0 0 1 18 5.5V10a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4.5a1.5 1.5 0 0 1-1.5 1.5H15"/></svg></div><h3>CSS3</h3><p>لغة التنسيق المسؤولة عن تصميم الواجهات والمؤثرات البصرية.</p><button class="btn sm">افتح مترجم CSS </button></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="view" id="v-chal"><div class="card challenge-intro"><h2>التحديات</h2><p>اختار التحدي وطبّق اللي تعلمته خطوة بخطوة.</p><div class="grid3" id="chal-grid"></div></div></section>
+
+  <div class="view" id="v-play">
+    <div class="vscode-editor-fullscreen">
+      <div class="vscode-topbar">
+        <div class="vscode-tabs"><div class="vscode-tab"><span class="icon"><></span><span id="editor-filename">main.cpp</span><span class="dot"></span></div></div>
+        <span class="vscode-selector" id="current-lang-label">المحرر البرمجي</span>
+      </div>
+      <div class="vscode-body">
+        <div class="vscode-gutter" id="c-gutter"><div class="in" id="c-gutter-in">1</div></div>
+        <div class="vscode-textarea-wrapper">
+
+
+            
+          <div class="error-highlight-layer" id="error-highlight-layer"></div>
+          <textarea class="vscode-textarea" id="c-input" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea>
+          <!-- مساحة كتابة الكود -->
+
+        </div>
+        <div class="vscode-minimap"><div class="minimap-line keyword"></div><div class="minimap-line keyword"></div><div class="minimap-line"></div><div class="minimap-line func"></div><div class="minimap-line string"></div></div>
+      </div>
+    </div>
+    <div class="problems">
+      <div class="pr-head">
+        <div class="pr-sum" id="pr-summary"></div>
+      </div>
+      <div class="pr-list" id="pr-list"></div>
+    </div>
+  </div>
+
+  <section class="view learning-path-view" id="v-path" aria-labelledby="path-page-title">
+    <header class="path-hero">
+      <div class="path-hero-copy"><h2 id="path-page-title">مسارك نحو إتقان البرمجة</h2><p id="path-hero-desc">تعلم خطوة بخطوة، وافتح المرحلة التالية بعد ما تتقن اللي قبلها.</p></div>
+      <div class="path-stats"><div class="path-stat path-streak-stat"><span class="path-stat-label" id="path-streak-label">أيام الاستمرار</span><strong><svg class="path-streak-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.5h16M8 3.5v5M16 3.5v5M9 15l2 2 4-4"/></svg><span id="path-streak">0</span></strong></div></div>
+    </header>
+        <section class="path-setup card" id="path-setup">
+      <label class="path-language-select"><span id="path-language-label">لغة البرمجة</span><select id="path-language"><option value="cpp">C++</option><option value="html">HTML5</option><option value="css">CSS3</option></select></label>
+      <div id="path-onboarding">
+        <div class="path-onboarding-progress"><span id="path-step-count">الخطوة 1 من 3</span><div><i id="path-onboarding-fill"></i></div></div>
+        <header class="path-step-heading"><span class="path-eyebrow" id="path-step-kicker">خطتك الشخصية</span><h3 id="path-step-title"></h3><p id="path-step-description"></p></header>
+        <div id="path-step-content" class="path-step-content"></div>
+        <div class="path-wizard-controls"><button type="button" id="path-back" class="path-wizard-back" hidden>رجوع</button><button type="button" id="path-next" class="path-wizard-next">التالي</button></div>
+      </div>
+      <div id="path-config-summary" hidden>
+        <div class="path-plan-summary"><div>
+          
+          
+          
+          
+          <span class="path-eyebrow" id="path-plan-kicker">إعداد مسارك</span><h3 id="path-plan-text"></h3></div><button type="button" id="path-edit-plan" class="path-edit-plan">تعديل الخطة</button></div>
+        <label class="path-email-field"><span id="path-email-label">البريد الجامعي (اختياري)</span><input id="path-email" type="email" autocomplete="email" placeholder="name@university.edu.iq"></label>
+        <p class="path-local-note" id="path-local-note">التقدم والبريد يُحفظان على هذا الجهاز. إرسال تذكيرات البريد يحتاج ربط الموقع بخادم.</p>
+      </div>
+    </section>
+    <section class="path-progress card" id="path-progress"><div class="path-progress-heading"><div><span class="path-eyebrow" id="path-progress-eyebrow">تقدمك</span><h3 id="path-progress-label">0 من 8 دروس</h3></div><div class="path-progress-track"><span id="path-progress-fill"></span></div></div><div class="path-badges" id="path-badges"></div></section>
+    <div class="path-road" id="path-road"></div>
+  </section>
+</main>
+
+<footer class="custom-footer active-footer" id="main-footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <span class="footer-title">التواصل مع صاحب الموقع
+
+      </span>
+      <ul class="footer-links">
+      <li>
+        <a class="contact-phone" href="tel:+9647753834653">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 3a15 15 0 0 1-9-9l3-2z"/>
+          </svg>
+          <span dir="ltr">0775 383 4653</span></a></li>
+      <li><a class="contact-phone" href="tel:+9647711826179"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 3a15 15 0 0 1-9-9l3-2z"/></svg><span dir="ltr">0771 182 6179</span></a></li></ul></div>
+    <div class="footer-col"><span class="footer-title">الدعم الفني وحل المشاكل</span><ul class="footer-links">
+      <li><a href="mailto:haidar.abd25031@kecbu.uobaghdad.edu.iq"> haidar.abd25031@kecbu.uobaghdad.edu.iq</a></li>
+      <li><a href="mailto:haidar.abd25031@kecbu.uobaghdad.edu.iq"> الإبلاغ عن أخطاء البرمجة وحل المشاكل</a></li>
+
+    </ul></div>  
+  </div>
+<div class="footer-col site-developer-col">
+      <span class="footer-title">مطور الموقع</span>
+      
+<li class="team-section-item">
+        <div class="team-heading">المطورين </div>
+        <ul class="dev-team-list">
+          <li class="dev-member is-lead">
+            <span class="dev-badge-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+              </svg>
+            </span>
+            <span class="dev-name">حيدر الكرار اياد</span>
+            <span class="dev-role">مطور الموقع</span>
+          </li>
+          <li class="dev-member">
+            <span class="dev-num">2</span>
+            <span class="dev-name">غياث محمد حسين</span>
+          </li>
+          <li class="dev-member">
+            <span class="dev-num">3</span>
+            <span class="dev-name">سجاد علي سعد</span>
+          </li>
+          <li class="dev-member">
+            <span class="dev-num">4</span>
+            <span class="dev-name">الحسن محمد </span>
+          </li>
+          <li class="dev-member">
+            <span class="dev-num">5</span>
+            <span class="dev-name">محمد نذير</span>
+          </li>
+        </ul>
+      </li>
+<br>
+<br>
+
+
+    <ul class="footer-links">
+        <li>
+          <a href="https://www.instagram.com/v_02kk/" target="_blank" rel="noopener noreferrer" class="ig-developer-link" aria-label="حساب مطور الموقع على إنستغرام v_02kk">
+            <span class="ig-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </span>
+           
+          </a>
+        </li>
+      </ul>
+    </div>
+
+
+  <div class="footer-bottom">تم تصميم الموقع من جهود طلاب هندسة المعلومات والاتصالات | جميع الحقوق محفوظة © 2026 | تطوير وتصميم منصة <b>CodePath</b> </div>
+</footer>
+
+<div class="feature-modal" id="video-library-modal" role="dialog" aria-modal="true" aria-labelledby="video-library-title"><section class="feature-modal-box"><header class="feature-modal-head"><div><h2 id="video-library-title">مكتبة فيديوهات الشرح</h2></div><button type="button" class="feature-close" onclick="closeFeatureModal('video-library-modal')" aria-label="إغلاق">×</button></header><p class="feature-modal-intro" id="video-library-intro">أضف روابط فيديوهات شرح الموقع واللغات. الروابط تنحفظ بهذا المتصفح.</p><div id="video-topics" class="video-topics"></div></section></div>
+<div class="feature-modal" id="account-modal" role="dialog" aria-modal="true" aria-labelledby="account-modal-title"><section class="feature-modal-box account-box"><header class="feature-modal-head"><div><span></span><h2 id="account-modal-title">حساب CodePath</h2></div><button type="button" class="feature-close" onclick="closeFeatureModal('account-modal')" aria-label="إغلاق">×</button></header><p class="feature-modal-intro" id="account-intro">أنشئ حساباً محلياً أو ادخل كضيف. الحساب يعمل بهذا المتصفح فقط.</p><div class="account-tabs"><button type="button" onclick="showAccountForm('login')" data-account-tab="login">تسجيل دخول</button><button type="button" onclick="showAccountForm('register')" data-account-tab="register">إنشاء حساب</button><button type="button" onclick="continueAsGuest()" data-account-tab="guest">دخول كضيف</button></div><div id="account-status" class="account-status" aria-live="polite"></div><form id="login-form" class="account-form"><label>البريد الإلكتروني<input name="email" type="email" required autocomplete="email"></label><label>كلمة المرور<input name="password" type="password" required autocomplete="current-password"></label><button type="submit" class="btn sm ok">دخول للحساب</button></form><form id="register-form" class="account-form" hidden><label>الاسم الظاهر<input name="name" type="text" required maxlength="32" autocomplete="name"></label><label>البريد الإلكتروني<input name="email" type="email" required autocomplete="email"></label><label>كلمة المرور (8 أحرف على الأقل)<input name="password" type="password" required minlength="8" autocomplete="new-password"></label><button type="submit" class="btn sm ok">إنشاء الحساب</button></form><div class="account-session" id="account-session" hidden><p id="account-session-text"></p><button type="button" class="btn sm alt" onclick="signOutLocal()">تسجيل خروج</button></div></section></div>
+
+<div id="output-modal" onclick="closeOutputModal(event)">
+  <div class="output-modal-box">
+    <div class="output-modal-header"><div class="output-modal-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><span>CODEPATH / RESULT</span></div><button class="output-modal-close" onclick="toggleOutputModal(false)" aria-label="إغلاق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div id="term-bar"><span id="term-status" aria-live="polite"></span><button type="button" id="term-eof" hidden>إنهاء الإدخال</button><button type="button" id="term-again">تشغيل من جديد</button></div>
+    <div class="output-modal-body" id="c-output"><span id="term-text"></span><span id="term-line" hidden>›<input id="term-in" dir="auto" autocomplete="off" spellcheck="false" aria-label="إدخال البرنامج"></span></div>
+    <iframe id="c-frame" sandbox="allow-scripts" title="معاينة"></iframe>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js?v=20261211c"></script>
+<script src="site-guide.js"></script>
+<script src="pointer-effects.js"></script>
+<script src="site-features.js"></script>
+<script src="learning-path.js?v=20261211a"></script>
+<script src="three.min.js"></script>
+<script src="scene3d.js?v=20261211b"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
